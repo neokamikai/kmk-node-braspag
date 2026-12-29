@@ -840,6 +840,22 @@ export declare namespace BrasPag {
     }
     export interface IPagadorClient_UpdateRecurrentCustomerInfoResponse {
     }
+    export interface IPagadorClient_UpdateRecurrentEndDateResponse {
+    }
+    export interface IPagadorClient_UpdateRecurrentIntervalResponse {
+    }
+    export interface IPagadorClient_UpdateRecurrentRecurrencyDayResponse {
+    }
+    export interface IPagadorClient_UpdateRecurrentAmountResponse {
+    }
+    export interface IPagadorClient_UpdateRecurrentNextPaymentDateResponse {
+    }
+    export interface IPagadorClient_UpdateRecurrentPaymentInfoResponse {
+    }
+    export interface IPagadorClient_ReactivateRecurrencyResponse {
+    }
+    export interface IPagadorClient_DeactivateRecurrencyResponse {
+    }
     export interface IPagadorClient_GetTransactionInfoResponse {
         MerchantOrderId: string;
         Customer: Customer;
@@ -875,8 +891,11 @@ export declare namespace BrasPag {
         createEWalletTransaction(data: IPagadorClient_CreateEWalletTransactionRequestParameters, requestId?: string): Promise<IPagadorClient_CreateTransactionResponse & IPagadorClient_RequestFailureResponse>;
         createVoucherTransaction(data: IPagadorClient_CreateVoucherTransactionRequestParameters, requestId?: string): Promise<IPagadorClient_CreateTransactionResponse & IPagadorClient_RequestFailureResponse>;
         capturePaymentTransaction(PaymentId: string, data: IPagadorClient_PaymentCaptureRequestParameters, requestId?: string): Promise<IPagadorClient_PaymentCaptureResponse & IPagadorClient_RequestFailureResponse>;
+        confirmTransaction(PaymentId: string, data: IPagadorClient_CancelTransactionRequestParameters, requestId?: string): Promise<IPagadorClient_CancelTransactionResponse & IPagadorClient_RequestFailureResponse>;
         cancelTransaction(PaymentId: string, data: IPagadorClient_CancelTransactionRequestParameters, requestId?: string): Promise<IPagadorClient_CancelTransactionResponse & IPagadorClient_RequestFailureResponse>;
         updateRecurrentCustomerInfo(RecurrentPaymentId: string, data: IPagadorClient_UpdateRecurrentCustomerInfoRequestParameters, requestId?: string): Promise<IPagadorClient_UpdateRecurrentCustomerInfoResponse & IPagadorClient_RequestFailureResponse>;
+        deactivateRecurrency(RecurrentPaymentId: string, requestId?: string): Promise<IPagadorClient_DeactivateRecurrencyResponse & IPagadorClient_RequestFailureResponse>;
+        reactivateRecurrency(RecurrentPaymentId: string, requestId?: string): Promise<IPagadorClient_ReactivateRecurrencyResponse & IPagadorClient_RequestFailureResponse>;
         updateRecurrentEndDate(RecurrentPaymentId: string, EndDate: string | Date | number, requestId?: string): Promise<IPagadorClient_UpdateRecurrentCustomerInfoResponse & IPagadorClient_RequestFailureResponse>;
         /**
          *

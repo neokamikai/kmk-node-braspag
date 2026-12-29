@@ -36,7 +36,7 @@ const endpoints = {
         androidPay: { method: 'POST' as Method, url: '/1/sales/' },
         masterPass: { method: 'POST' as Method, url: '/1/sales/' },
         visaCheckout: { method: 'POST' as Method, url: '/1/sales/' },
-        confirmTransaction: { method: 'POST' as Method, url: '/v2/sales/{PaymentId}/confirm' },
+        confirmTransaction: (PaymentId) => ({ method: 'POST' as Method, url: `/v2/sales/${encodeURIComponent(PaymentId)}/confirm` }),
 
     }
 }
@@ -939,6 +939,30 @@ export namespace BrasPag {
     export interface IPagadorClient_UpdateRecurrentCustomerInfoResponse {
 
     }
+    export interface IPagadorClient_UpdateRecurrentEndDateResponse {
+
+    }
+    export interface IPagadorClient_UpdateRecurrentIntervalResponse {
+
+    }
+    export interface IPagadorClient_UpdateRecurrentRecurrencyDayResponse {
+
+    }
+    export interface IPagadorClient_UpdateRecurrentAmountResponse {
+
+    }
+    export interface IPagadorClient_UpdateRecurrentNextPaymentDateResponse {
+
+    }
+    export interface IPagadorClient_UpdateRecurrentPaymentInfoResponse {
+
+    }
+    export interface IPagadorClient_ReactivateRecurrencyResponse {
+
+    }
+    export interface IPagadorClient_DeactivateRecurrencyResponse {
+
+    }
     export interface IPagadorClient_GetTransactionInfoResponse {
         MerchantOrderId: string;
         Customer: Customer;
@@ -1089,11 +1113,22 @@ export namespace BrasPag {
         public capturePaymentTransaction(PaymentId: string, data: IPagadorClient_PaymentCaptureRequestParameters, requestId?: string) {
             return this.__request<IPagadorClient_PaymentCaptureResponse>(this.transactionRequester, endpoints.PagadorClient.capturePaymentTransaction(PaymentId), data, requestId);
         }
+        public confirmTransaction(PaymentId: string, data: IPagadorClient_CancelTransactionRequestParameters, requestId?: string) {
+            return this.__request<IPagadorClient_CancelTransactionResponse>(this.transactionRequester, endpoints.PagadorClient.confirmTransaction(PaymentId), {}, requestId);
+        }
         public cancelTransaction(PaymentId: string, data: IPagadorClient_CancelTransactionRequestParameters, requestId?: string) {
-            return this.__request<IPagadorClient_CancelTransactionResponse>(this.transactionRequester, endpoints.PagadorClient.cancelTransaction(PaymentId), data, requestId);
+            let { amount: numericAmount } = data;
+            const amount = typeof numericAmount === 'number' ? (Math.trunc(numericAmount) * 100).toString() + Math.trunc((numericAmount - Math.trunc(numericAmount)) * 100).toString().padStart(2, '0') : undefined;
+            return this.__request<IPagadorClient_CancelTransactionResponse>(this.transactionRequester, endpoints.PagadorClient.cancelTransaction(PaymentId), { amount }, requestId);
         }
         public updateRecurrentCustomerInfo(RecurrentPaymentId: string, data: IPagadorClient_UpdateRecurrentCustomerInfoRequestParameters, requestId?: string) {
             return this.__request<IPagadorClient_UpdateRecurrentCustomerInfoResponse>(this.transactionRequester, endpoints.PagadorClient.updateRecurrentCustomerInfo(RecurrentPaymentId), data, requestId);
+        }
+        public deactivateRecurrency(RecurrentPaymentId: string, requestId?: string) {
+            return this.__request<IPagadorClient_DeactivateRecurrencyResponse>(this.transactionRequester, endpoints.PagadorClient.deactivateRecurrency(RecurrentPaymentId), requestId);
+        }
+        public reactivateRecurrency(RecurrentPaymentId: string, requestId?: string) {
+            return this.__request<IPagadorClient_ReactivateRecurrencyResponse>(this.transactionRequester, endpoints.PagadorClient.reactivateRecurrency(RecurrentPaymentId), requestId);
         }
         public updateRecurrentEndDate(RecurrentPaymentId: string, EndDate: string | Date | number, requestId?: string) {
             if (typeof EndDate === 'number') EndDate = new Date(EndDate);
@@ -1122,7 +1157,7 @@ export namespace BrasPag {
             return this.__request<boolean>(this.transactionRequester, endpoints.PagadorClient.updateRecurrentPaymentInfo(RecurrentPaymentId), data, requestId);
         }
         public getTransactionInfo(PaymentId: string, requestId?: string) {
-            return this.__request<IPagadorClient_GetTransactionInfoResponse>(this.transactionRequester, endpoints.PagadorClient.getTransactionInfo(PaymentId), null, requestId);
+            return this.__request<IPagadorClient_GetTransactionInfoResponse>(this.retrievalRequester, endpoints.PagadorClient.getTransactionInfo(PaymentId), null, requestId);
         }
 
     }
